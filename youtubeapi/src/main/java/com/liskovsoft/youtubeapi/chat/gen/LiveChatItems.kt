@@ -25,7 +25,18 @@ internal data class LiveChatTextMessageRenderer(
     val authorName: TextItem?,
     val authorPhoto: ThumbnailItem?,
     val id: String?,
-    val authorExternalChannelId: String?
+    val authorExternalChannelId: String?,
+    val authorBadges: List<AuthorBadgeItem?>? // SmartTube Flow
+)
+
+// SmartTube Flow: badges define author type (owner, moderator, member)
+internal data class AuthorBadgeItem(
+    val liveChatAuthorBadgeRenderer: LiveChatAuthorBadgeRenderer?
+)
+
+internal data class LiveChatAuthorBadgeRenderer(
+    val icon: com.liskovsoft.youtubeapi.common.models.gen.IconItem?,
+    val customThumbnail: ThumbnailItem?
 )
 
 internal data class LiveChatBannerHeaderRendererItem(

@@ -26,4 +26,25 @@ internal data class ChatItemImpl(val liveChatAction: LiveChatAction): ChatItem {
     override fun getAuthorPhoto(): String? {
         return messageRenderer?.authorPhoto?.getOptimalResThumbnailUrl()
     }
+
+    // SmartTube Flow
+    override fun getAuthorType(): Int {
+        var result = ChatItem.AUTHOR_NORMAL
+        messageRenderer?.authorBadges?.forEach { badge ->
+            val renderer = badge?.liveChatAuthorBadgeRenderer ?: return@forEach
+            val type = when {
+                renderer.icon?.iconType == "OWNER" -> ChatItem.AUTHOR_OWNER
+                renderer.icon?.iconType == "MODERATOR" -> ChatItem.AUTHOR_MODERATOR
+                renderer.customThumbnail != null -> ChatItem.AUTHOR_MEMBER
+                else -> ChatItem.AUTHOR_NORMAL
+            }
+            if (type > result) result = type
+        }
+        return result
+    }
+
+    // SmartTube Flow
+    override fun getAuthorChannelId(): String? {
+        return messageRenderer?.authorExternalChannelId
+    }
 }
